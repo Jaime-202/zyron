@@ -126,24 +126,25 @@ VM de VirtualBox 7.1 en Windows 11: UEFI, 4 GB, 4 CPU, aceleración 3D. Las prue
 | `apt full-upgrade` | Pendiente | Con la ISO 0.2 |
 | NVMe, varios monitores | Pendiente | VirtualBox: NVMe solo con el paquete de extensión; varios monitores, configurable |
 
-## 4. Pruebas en hardware real (pendientes)
+## 4. Pruebas en el portátil
 
-Ninguna de estas se ha hecho todavía. Para cada equipo, adjunta a una [incidencia](https://github.com/Jaime-202/zyron/issues) el informe de `jaime0-diagnostico` (no recoge datos personales) y la salida de `bash scripts/verificar-sesion.sh`.
+ZYRON solo está pensado para un equipo, el Acer Nitro AN515-55, y aquí se apunta lo que se ha comprobado en él. Estado a 19-12-2026, con la 0.5.0-beta.1 instalada. `jaime0-diagnostico` y `bash scripts/verificar-sesion.sh` ayudan a repetir las pruebas.
 
-| Área | Qué comprobar |
-|---|---|
-| Arranque | USB grabado en modo imagen; BIOS y UEFI; Secure Boot activado; modo seguro |
-| Gráfica Intel | Escritorio fluido, Quickshell y hyprlock con OpenGL (no por software) |
-| Gráfica AMD | Igual que Intel |
-| Gráfica NVIDIA | Nouveau por defecto; controlador propietario con los pasos del README |
-| Wi-Fi | Detección del chip, firmware, conexión desde la barra (SSID visible) |
-| Bluetooth | Adaptador, emparejar unos auriculares |
-| Sonido | Altavoces, auriculares, micrófono, teclas multimedia con indicador |
-| Portátil | Batería en la barra y en el widget, brillo (teclas e indicador, widget), touchpad, cierre de tapa |
-| Suspensión | Suspender por inactividad y por menú, reanudar con la pantalla bloqueada y con red |
-| USB | Montar una memoria desde Thunar |
-| Varios monitores | nwg-displays, ancladas y widgets en la pantalla principal |
-| Instalación | Disco entero, LUKS, junto a Windows, en NVMe |
+| Área | Estado | Comprobado | Falta |
+|---|---|---|---|
+| Instalación | Probado | Junto a Windows, en NVMe, UEFI, con ext4 y sin cifrar | Disco entero, Btrfs y LUKS (probados solo en VM) |
+| Arranque | Parcial | El sistema instalado arranca con Secure Boot activado; `update-grub` detecta Windows | Confirmar que se entra en los dos sistemas desde el menú; modo seguro |
+| Gráfica Intel | Parcial | Dibuja el escritorio (`i915`): Hyprland en `eDP-1` a 1920 × 1080 con escala 1,25, Waybar y Control Center abiertos | Fluidez, vídeo por hardware y hyprlock |
+| Gráfica NVIDIA | Parcial | Sin registrar la clave la lleva `nouveau`; Brave se colgaba al consultarla y se evita con un lanzador ([nvidia.md](nvidia.md)) | Registrar la clave, `prime-run`, ahorro de energía y HDMI |
+| Wi-Fi | Probado | Intel AX201 detectada y conectada | |
+| Red por cable | Pendiente | Adaptador detectado (`r8169`) | Conectar un cable |
+| Bluetooth | Pendiente | | Adaptador, emparejar unos auriculares |
+| Sonido | Pendiente | | Altavoces, auriculares, micrófono, teclas multimedia con indicador |
+| Batería | Parcial | El sistema lee la carga y el estado | Que la barra y el widget coincidan; autonomía |
+| Brillo, touchpad y tapa | Pendiente | | Teclas e indicador, widget, gestos, cerrar la tapa |
+| Suspensión | Pendiente | | Por inactividad y por menú, reanudar con la pantalla bloqueada y con red |
+| USB | Pendiente | | Montar una memoria desde Thunar |
+| Varios monitores | Pendiente | | nwg-displays, ancladas y widgets en la pantalla principal |
 
 ## 5. Problemas conocidos
 
