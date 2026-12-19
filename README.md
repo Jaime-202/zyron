@@ -76,6 +76,7 @@ Al encender, ZYRON activa su núcleo: un escaneo verde, el hexágono que se cons
 | `SUPER + F` / `SUPER + V` | Pantalla completa / ventana flotante |
 | `SUPER + E` / `SUPER + B` | Archivos (Thunar) / navegador |
 | `SUPER + I` | Control Center |
+| `SUPER + ,` | Ajustes de aspecto |
 | `SUPER + N` | Notificaciones |
 | `SUPER + L` / `SUPER + Escape` | Bloquear / menú de energía |
 | `Impr Pant` | Captura de un área (a `Imágenes/Capturas` y al portapapeles) |
@@ -134,7 +135,7 @@ jaime0-ajustes poner acento cian
 jaime0-ajustes restablecer acento
 ```
 
-Cambia el color de acento, el fondo, los bordes, las esquinas, el desenfoque, las animaciones, la barra y los widgets de escritorio (reloj, música, tiempo...). Se aplica al momento y se guarda en `~/.config/jaime0/ajustes`, que solo contiene lo que has cambiado. Sin argumentos abre su ventana. Todos los ajustes: [docs/ajustes.md](docs/ajustes.md).
+Cambia el color de acento, el fondo, los bordes, las esquinas, el desenfoque, las animaciones, la barra y los widgets de escritorio (reloj, música, tiempo...). Se aplica al momento y se guarda en `~/.config/jaime0/ajustes`, que solo contiene lo que has cambiado. Su ventana se abre con `SUPER + ,`, desde el lanzador («Ajustes») o con la orden sin argumentos. Todos los ajustes: [docs/ajustes.md](docs/ajustes.md).
 
 ![Ventana de ajustes de ZYRON](capturas/ajustes.png)
 

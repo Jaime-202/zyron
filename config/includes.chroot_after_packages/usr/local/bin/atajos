@@ -99,7 +99,7 @@ VISTA = {
     "mouse_down": "Rueda abajo", "mouse_up": "Rueda arriba",
     "mouse:272": "Clic izquierdo", "mouse:273": "Clic derecho",
     "Print": "ImprPant", "Return": "Enter", "space": "Espacio", "Escape": "Esc",
-    "BackSpace": "Retroceso", "left": "←", "right": "→", "up": "↑", "down": "↓",
+    "BackSpace": "Retroceso", "comma": ",", "left": "←", "right": "→", "up": "↑", "down": "↓",
 }
 
 def vista(combo):

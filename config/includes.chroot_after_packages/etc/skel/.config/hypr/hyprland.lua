@@ -479,6 +479,7 @@ atajo("SHIFT + Print",                "captura pantalla",  "Captura de la pantal
 atajo(mainMod .. " + F2",             "modo-noche",        "Modo noche (tonos cálidos)")
 -- Control Center: el atajo se cambia en SETTINGS o con "jaime0-ajustes poner control_atajo".
 atajo(ajuste("control_atajo", atajoTeclas, "SUPER + I"), "jaime0-control", "Control Center")
+atajo(mainMod .. " + comma",          "jaime0-ajustes",    "Ajustes de aspecto (colores, fondo, ventanas, barra y widgets)")
 atajo(mainMod .. " + SHIFT + C",      "hyprpicker --autocopy --format=hex --lowercase-hex --notify", "Selector de color (copia el color)")
 atajo(mainMod .. " + Print",          "captura ventana",   "Captura de la ventana activa (archivo y portapapeles)")
 

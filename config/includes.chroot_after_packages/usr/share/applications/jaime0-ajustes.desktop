@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Ajustes
+GenericName=Personalizar el aspecto
+Comment=Colores, fondo, ventanas, barra y widgets de escritorio
+Exec=jaime0-ajustes
+Icon=/usr/local/share/marca/zyron-simbolo.png
+Terminal=false
+Categories=Settings;
+Keywords=ajustes;personalizar;apariencia;aspecto;tema;color;fondo;widgets;settings;

@@ -661,7 +661,7 @@ def orden_generar(args):
 def orden_interfaz(args):
     qs = shutil.which("quickshell") or shutil.which("qs")
     if qs and os.path.isfile(INTERFAZ) and os.environ.get("WAYLAND_DISPLAY"):
-        os.execv(qs, [qs, "-p", INTERFAZ])
+        os.execv(qs, [qs, "--no-duplicate", "-p", INTERFAZ])  # sin ventanas repetidas
     print("La aplicación gráfica de ajustes no está disponible (necesita Quickshell y una sesión gráfica).")
     print(f"Puedes cambiar los ajustes desde la terminal: {PROGRAMA} poner CLAVE VALOR\n")
     return orden_ver([])

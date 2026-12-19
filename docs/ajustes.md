@@ -37,7 +37,7 @@ Al aplicar, se recarga Hyprland (`hyprctl reload`), Waybar relee su configuraci�
 
 ## Aplicación de ajustes
 
-`jaime0-ajustes` sin argumentos abre una ventana hecha con Quickshell (`/usr/share/jaime0/ajustes-gui/`). Llama a las mismas órdenes `ver --json`, `poner` y `restablecer`, así que valida igual y muestra el error si un valor no sirve. Los deslizadores aplican al soltar. Si cambias algo desde la terminal, la ventana se actualiza sola. Se cierra con `Escape`.
+Se abre con `SUPER + ,`, desde el lanzador (`SUPER + Espacio`, «Ajustes») o con `jaime0-ajustes` sin argumentos. Es una ventana hecha con Quickshell (`/usr/share/jaime0/ajustes-gui/`). Llama a las mismas órdenes `ver --json`, `poner` y `restablecer`, así que valida igual y muestra el error si un valor no sirve. Los deslizadores aplican al soltar. Si cambias algo desde la terminal, la ventana se actualiza sola. Se cierra con `Escape`.
 
 - Se dibuja por software (`QT_QUICK_BACKEND=software`): es una ventana pequeña, gasta menos memoria y funciona en máquinas virtuales donde OpenGL de Quickshell falla.
 - Consumo medido en la VM de pruebas (sesión en vivo, VirtualBox): unos 83 MB (PSS) con la ventana abierta y casi 0 % de CPU en reposo. Abre en unos 250 ms. Cerrada no consume nada: no queda ningún proceso.
