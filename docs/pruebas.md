@@ -133,7 +133,7 @@ ZYRON solo está pensado para un equipo, el Acer Nitro AN515-55, y aquí se apun
 | Área | Estado | Comprobado | Falta |
 |---|---|---|---|
 | Instalación | Probado | Junto a Windows, en NVMe, UEFI, con ext4 y sin cifrar | Disco entero, Btrfs y LUKS (probados solo en VM) |
-| Arranque | Parcial | El sistema instalado arranca con Secure Boot activado; `update-grub` detecta Windows | Confirmar que se entra en los dos sistemas desde el menú; modo seguro |
+| Arranque | Probado | Con Secure Boot activado, el menú sale al encender y se entra bien en ZYRON y en Windows | Modo seguro |
 | Gráfica Intel | Parcial | Dibuja el escritorio (`i915`): Hyprland en `eDP-1` a 1920 × 1080 con escala 1,25, Waybar y Control Center abiertos | Fluidez, vídeo por hardware y hyprlock |
 | Gráfica NVIDIA | Parcial | Sin registrar la clave la lleva `nouveau`; Brave se colgaba al consultarla y se evita con un lanzador ([nvidia.md](nvidia.md)) | Registrar la clave, `prime-run`, ahorro de energía y HDMI |
 | Wi-Fi | Probado | Intel AX201 detectada y conectada | |
