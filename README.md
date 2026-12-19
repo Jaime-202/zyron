@@ -9,7 +9,7 @@
 > [!IMPORTANT]
 > **ZYRON es solo para mí.** Lo he hecho para mi uso, mi portátil y mis gustos; no está pensado para nadie más. No es una distribución para el público: no ofrezco soporte, no atiendo peticiones y no garantizo que funcione en otro equipo. El repositorio es público, pero las instrucciones de instalación y uso son mi propia documentación.
 
-> **Estado:** en desarrollo. La última versión publicada es la **0.5.0-beta.1**, la primera con el nombre ZYRON. Se ha probado en máquinas virtuales; **todavía no en el portátil** (ver [docs/pruebas.md](docs/pruebas.md)).
+> **Estado:** en desarrollo. La última versión publicada es la **0.5.0-beta.1**, la primera con el nombre ZYRON. Probada en máquinas virtuales y **ya instalada en el portátil**, junto a Windows. Allí falta por probar el sonido, el Bluetooth, la NVIDIA con `prime-run`, el HDMI y cerrar la tapa (ver [docs/pruebas.md](docs/pruebas.md)).
 
 ## Qué lleva y por qué
 
