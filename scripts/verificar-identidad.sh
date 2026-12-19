@@ -59,6 +59,7 @@ grep -q 'initial_session' chroot/usr/lib/live/config/0086-greetd-vivo && ok "aut
 grep -q 'pam_env.so readenv=1 envfile=/etc/default/locale' chroot/etc/pam.d/greetd && ok "la sesion de greetd carga el idioma del sistema" || fallo "PAM de greetd sin /etc/default/locale"
 grep -q 'EnvironmentFile=-/etc/default/locale' chroot/etc/systemd/system/greetd.service.d/10-idioma.conf && ok "tuigreet recibe el idioma del sistema" || fallo "greetd.service sin idioma"
 grep -q "^TimeoutStopSec=10s" chroot/etc/systemd/system/session-.scope.d/10-cierre-rapido.conf && ok "cierre de sesion en 10 s como mucho al apagar" || fallo "limite de cierre de sesion"
+grep -q "^TimeoutStopSec=10s" chroot/etc/systemd/user/scope.d/10-cierre-rapido.conf && ok "cierre de aplicaciones en 10 s como mucho al apagar" || fallo "limite de cierre de aplicaciones"
 
 echo "== Fondo =="
 [ -s chroot/usr/share/backgrounds/jaime0/jaime0.png ] && ok "jaime0.png ($(du -k chroot/usr/share/backgrounds/jaime0/jaime0.png | cut -f1) KiB)" || fallo "falta el fondo"

@@ -2,6 +2,30 @@
 # Menu de energia con Rofi. Hyprland 0.56 con Lua sale con: hyprctl dispatch 'hl.dsp.exit()'
 set -u
 
+# Un programa puede quedarse a medio cerrar: el proceso principal termina (estado Z), pero
+# sobrevive un hilo que no atiende SIGTERM y systemd espera hasta agotar el limite. Aqui, con la
+# sesion aun en marcha, se cierran Brave y Spotify (donde se ha visto) y despues se eliminan los
+# restos de cualquier programa. Los demas programas abiertos no se tocan.
+procesos() { ps -u "$(id -u)" -o pid=,stat=,comm=,args= 2>/dev/null; }
+# Solo el proceso principal: el se encarga de cerrar a sus hijos (--type=...).
+abiertos() { procesos | awk '$3 ~ /^(brave|spotify)$/ && $2 !~ /^Z/ && !/ --type=/ { print $1 }'; }
+# Z con "l" (varios hilos): terminado, pero con algun hilo vivo.
+restos() { procesos | awk '$2 ~ /^Z.*l/ { print $1 }'; }
+
+cerrar_aplicaciones() {
+    PIDS=$(abiertos)
+    # shellcheck disable=SC2086  # son varios PID separados por espacios
+    [ -z "$PIDS" ] || kill -TERM $PIDS 2>/dev/null
+    N=0
+    while [ "$N" -lt 25 ] && [ -n "$(abiertos)" ]; do   # 5 segundos como mucho
+        sleep 0.2
+        N=$((N + 1))
+    done
+    PIDS=$(restos)
+    # shellcheck disable=SC2086
+    [ -z "$PIDS" ] || kill -KILL $PIDS 2>/dev/null
+}
+
 OPCION=$(
     {
         printf 'Apagar\0icon\037system-shutdown\n'
@@ -12,9 +36,9 @@ OPCION=$(
 )
 
 case "$OPCION" in
-    "Apagar")        systemctl poweroff ;;
-    "Reiniciar")     systemctl reboot ;;
+    "Apagar")        cerrar_aplicaciones; systemctl poweroff ;;
+    "Reiniciar")     cerrar_aplicaciones; systemctl reboot ;;
     "Suspender")     systemctl suspend ;;
-    "Cerrar sesión") hyprctl dispatch 'hl.dsp.exit()' ;;
+    "Cerrar sesión") cerrar_aplicaciones; hyprctl dispatch 'hl.dsp.exit()' ;;
     *)               exit 0 ;;
 esac
