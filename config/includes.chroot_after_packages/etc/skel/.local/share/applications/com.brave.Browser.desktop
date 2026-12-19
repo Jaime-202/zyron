@@ -1,0 +1,31 @@
+[Desktop Entry]
+# Sustituye a la entrada del paquete de Brave para abrirlo con /usr/local/bin/brave-browser,
+# que evita el cuelgue con nouveau (docs/nvidia.md).
+Version=1.0
+Type=Application
+Name=Brave
+GenericName=Web Browser
+GenericName[es]=Navegador web
+Comment=Access the Internet
+Comment[es]=Acceso a Internet
+TryExec=/usr/bin/brave-browser-stable
+Exec=/usr/local/bin/brave-browser %U
+StartupNotify=true
+StartupWMClass=brave-browser
+Terminal=false
+Icon=brave-browser
+Categories=Network;WebBrowser;
+MimeType=application/pdf;application/rdf+xml;application/rss+xml;application/xhtml+xml;application/xhtml_xml;application/xml;image/gif;image/jpeg;image/png;image/webp;text/html;text/xml;x-scheme-handler/http;x-scheme-handler/https;x-scheme-handler/chromium;
+# Repetida con el identificador que usa el portal de escritorio: no sale en el menu.
+NoDisplay=true
+Actions=new-window;new-private-window;
+
+[Desktop Action new-window]
+Name=New Window
+Name[es]=Nueva ventana
+Exec=/usr/local/bin/brave-browser
+
+[Desktop Action new-private-window]
+Name=New Private Window
+Name[es]=Nueva ventana privada
+Exec=/usr/local/bin/brave-browser --incognito

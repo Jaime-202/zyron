@@ -4,6 +4,8 @@
 PRODUCTO=$(sed -n 's/^PRODUCTO="\{0,1\}\([^"]*\)"\{0,1\}$/\1/p' "$(dirname "$(readlink -f "$0")")/../share/marca/marca.conf" 2>/dev/null)
 PRODUCTO=${PRODUCTO:-ZYRON}
 for N in brave-browser brave-browser-stable firefox-esr firefox chromium; do
+    # El lanzador /usr/local/bin/brave-browser existe aunque se haya quitado Brave.
+    [ "$N" = brave-browser ] && [ ! -x /usr/bin/brave-browser-stable ] && continue
     if command -v "$N" >/dev/null 2>&1; then
         exec "$N" "$@"
     fi

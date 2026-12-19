@@ -48,6 +48,12 @@ Si prefieres no registrar nada, desactivar Secure Boot en la BIOS (F2 al encende
 
 En este portátil el HDMI va conectado a la NVIDIA. Si al iniciar sesión hay un monitor enchufado, `iniciar-sesion` le pasa a Hyprland las dos gráficas (`AQ_DRM_DEVICES`) y el monitor funciona; mientras tanto la NVIDIA no se apaga. Si lo conectas con la sesión ya abierta, cierra sesión y vuelve a entrar.
 
+## Brave y nouveau
+
+Mientras el controlador de NVIDIA no está en uso (en vivo, o instalado sin registrar la clave), la NVIDIA la puede llevar `nouveau`. Brave se queda colgado en el núcleo al consultarla (`DRM_IOCTL_NOUVEAU_GET_ZCULL_INFO`) y no se abre. Por eso ZYRON lo abre con `/usr/local/bin/brave-browser`: si alguna gráfica usa `nouveau` y hay otra, le pasa `--render-node-override` con la otra (la Intel). Con el controlador de NVIDIA no cambia nada y `prime-run brave-browser` funciona igual.
+
+El menú y los enlaces usan ese lanzador gracias a las entradas de `~/.local/share/applications`. `brave-browser-stable` abre Brave sin pasar por él.
+
 ## Si algo falla
 
 - `jaime0-nvidia` explica el estado y lo siguiente que hay que hacer.
@@ -64,6 +70,7 @@ En este portátil el HDMI va conectado a la NVIDIA. Si al iniciar sesión hay un
 | Apagado automático de la gráfica y sus funciones (sonido HDMI, USB-C) | `/etc/udev/rules.d/80-jaime0-nvidia-pm.rules` |
 | Elegir la Intel para el escritorio, y la NVIDIA solo con HDMI | `/usr/local/bin/iniciar-sesion` |
 | Abrir con la NVIDIA | `/usr/local/bin/prime-run` |
+| Abrir Brave sin tocar la NVIDIA con nouveau | `/usr/local/bin/brave-browser` |
 | Estado, registro de la clave y aviso al entrar | `/usr/local/bin/jaime0-nvidia` |
 | Comprobación al compilar y borrado de la clave de la ISO | `config/hooks/normal/0400-nvidia.hook.chroot` |
 | Clave nueva y módulo firmado al instalar | `jaime0-nvidia recompilar` (paso `shellprocess@nvidia` de Calamares) |

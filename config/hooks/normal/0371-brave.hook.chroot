@@ -12,4 +12,5 @@ chmod 644 /usr/share/keyrings/brave-browser-archive-keyring.gpg /etc/apt/sources
 apt-get update -qq
 DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends brave-browser
 apt-get clean
-command -v brave-browser
+# Con la ruta completa: /usr/local/bin/brave-browser es el lanzador de ZYRON, no el paquete.
+test -x /usr/bin/brave-browser-stable

@@ -1,0 +1,25 @@
+#!/bin/sh
+# Abre Brave sin que toque la NVIDIA cuando la lleva nouveau (en vivo, o instalado sin
+# registrar la clave de Secure Boot): al consultarla, Brave se queda colgado en el nucleo
+# (DRM_IOCTL_NOUVEAU_GET_ZCULL_INFO) y no llega a abrirse. Se le indica la otra grafica.
+# Con el controlador de NVIDIA, o sin NVIDIA, Brave se abre tal cual.
+# /usr/local/bin va antes que /usr/bin en el PATH; las entradas del menu que usan este
+# lanzador estan en ~/.local/share/applications (vienen de /etc/skel).
+RAIZ=${JAIME0_RAIZ:-}
+BRAVE=$RAIZ/usr/bin/brave-browser-stable
+[ -x "$BRAVE" ] || { echo "brave-browser: Brave no esta instalado" >&2; exit 127; }
+
+NOUVEAU="" OTRA=""
+for D in "$RAIZ"/sys/class/drm/renderD*; do
+    [ -e "$D/device/driver" ] || continue
+    if [ "$(basename "$(readlink -f "$D/device/driver")")" = nouveau ]; then
+        NOUVEAU=1
+    elif [ -z "$OTRA" ]; then
+        OTRA=/dev/dri/${D##*/}
+    fi
+done
+
+if [ -n "$NOUVEAU" ] && [ -n "$OTRA" ]; then
+    exec "$BRAVE" --render-node-override="$OTRA" "$@"
+fi
+exec "$BRAVE" "$@"
