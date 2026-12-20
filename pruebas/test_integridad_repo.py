@@ -355,10 +355,10 @@ class PruebasIdentidadYArranque(unittest.TestCase):
 
 
 class PruebasPrimerArranque(unittest.TestCase):
-    """Tema de GRUB, salida de Hyprland y bienvenida del primer arranque."""
+    """Menu de GRUB, salida de Hyprland y bienvenida del primer arranque."""
 
-    def test_el_tema_de_grub_tiene_sus_imagenes_en_los_dos_sitios(self):
-        for carpeta in (I / "usr/share/grub/themes/hypr", REPO / "config/bootloaders/grub-pc/live-theme"):
+    def test_el_tema_del_medio_en_vivo_tiene_sus_imagenes(self):
+        for carpeta in (REPO / "config/bootloaders/grub-pc/live-theme",):
             tema = leer(carpeta / "theme.txt")
             imagenes = set(re.findall(r'file = "([^"]+)"', tema))
             for estilo in re.findall(r'pixmap_style = "([^"]+)"', tema):
@@ -369,7 +369,7 @@ class PruebasPrimerArranque(unittest.TestCase):
 
     def test_la_cuenta_atras_de_grub_es_texto(self):
         """Una barra de progreso de GRUB reserva la altura de una linea: queda gruesa."""
-        for tema in (I / "usr/share/grub/themes/hypr/theme.txt", REPO / "config/bootloaders/grub-pc/live-theme/theme.txt"):
+        for tema in (REPO / "config/bootloaders/grub-pc/live-theme/theme.txt",):
             texto = leer(tema)
             self.assertNotIn("progress_bar", texto)
             self.assertRegex(texto, r'(?s)\+ label \{\s*id = "__timeout__".*?text = "[^"]*%d[^"]*"')
@@ -381,10 +381,11 @@ class PruebasPrimerArranque(unittest.TestCase):
                       'plymouth message --text="$*"'):
             self.assertIn(texto, instalar)
 
-    def test_el_tema_de_grub_se_lee_desde_boot(self):
-        """Con el disco cifrado GRUB no lee /usr: el instalador copia el tema a /boot."""
-        self.assertIn("/boot/grub/themes/hypr/theme.txt", leer(I / "etc/default/grub.d/90-hypr.cfg"))
-        self.assertIn("cp -r /usr/share/grub/themes/hypr /boot/grub/themes/hypr", leer(I / "usr/local/sbin/hypr-instalar-grub"))
+    def test_el_grub_instalado_no_lleva_tema(self):
+        """El menu del sistema instalado usa el aspecto por defecto de GRUB."""
+        self.assertFalse((I / "usr/share/grub/themes").exists())
+        self.assertNotRegex(leer(I / "etc/default/grub.d/90-hypr.cfg"), r"(?m)^GRUB_(THEME|BACKGROUND|COLOR_\w+)=")
+        self.assertNotIn("grub/themes", leer(I / "usr/local/sbin/hypr-instalar-grub"))
 
     def test_cada_capa_svg_tiene_su_png_en_el_repositorio(self):
         """Las capas van ya renderizadas: jaime0-update las reparte tal cual (docs/arranque.md)."""

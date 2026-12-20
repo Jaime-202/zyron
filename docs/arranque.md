@@ -36,7 +36,7 @@ La consola de emergencia y el modo de rescate de systemd no dependen de Plymouth
 
 El menú está en español: la cuenta atrás se muestra en texto («Arranca en 10 s»; Intro arranca al momento), las entradas dicen «con Linux» y «modo seguro», y los otros sistemas, «(en /dev/…)». Con el disco cifrado, la clave se pide dentro de la animación y, si no es correcta, lo dice en español y sin el identificador interno del disco. La pantalla de acceso (tuigreet) también sale en español; solo «Password:» sigue en inglés, porque ese texto lo pone PAM.
 
-GRUB conserva sus opciones: tiempo de espera, otros sistemas (Windows) con os-prober, núcleos anteriores en «Opciones avanzadas», modo seguro y el tema del menú. Snapper y Btrfs, NVIDIA (PRIME offload) y el cifrado funcionan igual: el tema solo dibuja.
+GRUB conserva sus opciones: tiempo de espera, otros sistemas (Windows) con os-prober, núcleos anteriores en «Opciones avanzadas» y modo seguro. El menú del sistema instalado usa el aspecto por defecto de GRUB, sin tema; solo el del medio en vivo lo lleva. Snapper y Btrfs, NVIDIA (PRIME offload) y el cifrado funcionan igual: la animación solo dibuja.
 
 ## Entrada EFI en equipos instalados como Jaime0
 

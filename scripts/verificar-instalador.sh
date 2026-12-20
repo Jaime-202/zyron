@@ -35,7 +35,7 @@ tiene /usr/lib/os-release '^ID_LIKE=debian'
 tiene /etc/issue "$PRODUCTO"
 tiene /etc/default/grub.d/90-hypr.cfg "^GRUB_DISTRIBUTOR=\"$PRODUCTO\""
 tiene /etc/default/grub.d/90-hypr.cfg '^GRUB_DISABLE_OS_PROBER=false'
-tiene /usr/share/grub/themes/hypr/theme.txt "$PRODUCTO"
+[ ! -e chroot/usr/share/grub/themes/hypr ] && ! grep -q "^GRUB_THEME=" chroot/etc/default/grub.d/90-hypr.cfg && ok "GRUB con su aspecto por defecto" || fallo "GRUB lleva un tema"
 tiene /etc/greetd/config.toml "--greeting '$PRODUCTO'"
 tiene /etc/calamares/modules/services-systemd.conf 'greetd.service'
 grep -q 'displaymanager' chroot/etc/calamares/settings.conf && fallo "settings.conf aun usa displaymanager" || ok "settings.conf sin displaymanager (greetd se configura aparte)"

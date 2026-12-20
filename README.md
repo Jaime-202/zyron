@@ -56,9 +56,7 @@ Ligero: unos 600 MiB de RAM con la sesión abierta y arranque en unos 25 s (medi
 
 Al encender, ZYRON activa su núcleo: un escaneo verde, el hexágono que se construye, la Z, el núcleo cian y el progreso real del arranque. Con disco cifrado, la clave se pide en la misma pantalla. Cómo arrancar sin la animación: [docs/arranque.md](docs/arranque.md).
 
-| Menú de arranque | Animación de arranque |
-|---|---|
-| ![Menú de arranque de ZYRON](capturas/grub.png) | ![Animación de arranque de ZYRON](capturas/arranque.png) |
+![Animación de arranque de ZYRON](capturas/arranque.png)
 
 ![Bienvenida del primer arranque: red, gráfica, cuenta y atajos](capturas/bienvenida.png)
 

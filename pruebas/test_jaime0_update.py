@@ -748,7 +748,7 @@ class TemasDeArranque(unittest.TestCase):
         shutil.rmtree(self.tmp, ignore_errors=True)
 
     def test_tema_de_grub_tambien_en_boot(self):
-        """Con el disco cifrado GRUB solo lee /boot: el tema se copia alli, sin restos viejos."""
+        """Al revertir a una version con tema, se copia a /boot, sin restos viejos."""
         tema = self.tmp / "usr/share/grub/themes/hypr"
         tema.mkdir(parents=True)
         (tema / "theme.txt").write_text("nuevo")
@@ -758,6 +758,16 @@ class TemasDeArranque(unittest.TestCase):
         self.assertIn("reinicio", J.acciones_posteriores(["usr/share/grub/themes/hypr/theme.txt"]))
         self.assertEqual((viejo / "theme.txt").read_text(), "nuevo")
         self.assertFalse((viejo / "sobrante.png").exists())
+
+    def test_el_tema_de_grub_retirado_se_borra_de_boot(self):
+        viejo = self.tmp / "boot/grub/themes/hypr"
+        viejo.mkdir(parents=True)
+        (viejo / "theme.txt").write_text("viejo")
+        ajeno = self.tmp / "boot/grub/themes/otro"
+        ajeno.mkdir()
+        self.assertIn("reinicio", J.acciones_posteriores(["usr/share/grub/themes/hypr/theme.txt"]))
+        self.assertFalse(viejo.exists())
+        self.assertTrue(ajeno.exists())      # un tema puesto por el usuario no se toca
 
     def test_sin_boot_grub_no_crea_nada(self):
         tema = self.tmp / "usr/share/grub/themes/hypr"

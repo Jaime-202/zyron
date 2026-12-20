@@ -1143,14 +1143,18 @@ def preparar_paquete_servicio():
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
-def copiar_tema_grub():
-    """El tema de GRUB, tambien en /boot/grub/themes/hypr: con el disco cifrado GRUB no puede
-    leer /usr, y 90-hypr.cfg lo usa desde /boot (como lo deja el instalador)."""
+def sincronizar_tema_grub():
+    """Las versiones hasta la 0.5.0-beta.1 llevaban un tema de GRUB, copiado a /boot/grub/themes/hypr.
+    Si ya no esta en /usr, se borra tambien de /boot; si vuelve (al revertir), se copia otra vez."""
     origen = os.path.join(RAIZ, "usr/share/grub/themes/hypr")
     boot_grub = os.path.join(RAIZ, "boot/grub")
-    if not os.path.isdir(origen) or not os.path.isdir(boot_grub):
+    if not os.path.isdir(boot_grub):
         return
     destino = os.path.join(boot_grub, "themes/hypr")
+    if not os.path.isfile(os.path.join(origen, "theme.txt")):
+        if os.path.isdir(destino) and not os.path.islink(destino):
+            shutil.rmtree(destino)
+        return
     temporal = destino + NUEVO
     if os.path.isdir(temporal):
         shutil.rmtree(temporal)
@@ -1183,7 +1187,7 @@ def acciones_posteriores(cambiados, nuevos=()):
     if "usr/share/jaime0/version" in cambiados:
         actualizar_os_release()
     if any(r.startswith("etc/default/grub.d/") or r.startswith("usr/share/grub/") for r in cambiados):
-        copiar_tema_grub()
+        sincronizar_tema_grub()
         if not MODO_PRUEBA and shutil.which("update-grub"):
             subprocess.run(["update-grub"], stdout=subprocess.DEVNULL)
         avisos.add("reinicio")

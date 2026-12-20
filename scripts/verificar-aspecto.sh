@@ -51,7 +51,7 @@ assert '❯' in d['character']['success_symbol'] and '$directory' in d['format']
 PY
 
 echo "== Paleta: solo colores de la paleta jaime0 =="
-grep -rlE '7ab0ff|a6cbff|12141d|2f3b52|252939|7a819e|e0e4f2|565c78' "$SKEL" chroot/etc/calamares/branding/hypr chroot/usr/share/grub/themes/hypr chroot/usr/share/qt6ct/colors && fallo "quedan colores de la paleta azul anterior" || ok "sin la paleta azul anterior"
+grep -rlE '7ab0ff|a6cbff|12141d|2f3b52|252939|7a819e|e0e4f2|565c78' "$SKEL" chroot/etc/calamares/branding/hypr chroot/usr/share/qt6ct/colors && fallo "quedan colores de la paleta azul anterior" || ok "sin la paleta azul anterior"
 python3 - chroot <<'PY' | tee -a "$SALIDA"
 import pathlib, re, sys
 # Paleta jaime0: negro #080b0d, negro secundario #101519, superficie #151c21 (derivado),
@@ -63,7 +63,7 @@ PALETA = set("080b0d 101519 151c21 26343a 54e58a 55cde0 d8e2e8 eef4f7 a7b4bc 718
 ANSI_KITTY = set("6a9fbf 8fb9d2 a68ab5 c2aacd 86efab e8c27a 8adcea".split())
 raiz = pathlib.Path(sys.argv[1])
 rutas = []
-for base in ["etc/skel/.config", "usr/share/qt6ct/colors/jaime0.conf", "etc/greetd/config.toml", "etc/calamares/branding/hypr/stylesheet.qss", "etc/calamares/branding/hypr/branding.desc", "etc/calamares/branding/hypr/logo.svg", "usr/share/grub/themes/hypr/theme.txt"]:
+for base in ["etc/skel/.config", "usr/share/qt6ct/colors/jaime0.conf", "etc/greetd/config.toml", "etc/calamares/branding/hypr/stylesheet.qss", "etc/calamares/branding/hypr/branding.desc", "etc/calamares/branding/hypr/logo.svg"]:
     p = raiz / base
     rutas += [p] if p.is_file() else [f for f in p.rglob("*") if f.is_file()]
 ajenos = 0
