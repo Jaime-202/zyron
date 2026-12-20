@@ -29,7 +29,7 @@ Item {
         id: cifra
         anchors.right: parent.right
         anchors.verticalCenter: parent.verticalCenter
-        width: 34
+        width: 38
         horizontalAlignment: Text.AlignRight
         text: deslizador.mostrado.toFixed(deslizador.decimales)
         color: zona.pressed ? Tema.acento : Tema.texto

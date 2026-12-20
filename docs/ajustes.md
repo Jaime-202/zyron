@@ -33,7 +33,7 @@ jaime0-ajustes restablecer acento
 | `jaime0-ajustes restablecer CLAVE [...]` / `--todo` | Vuelve al valor predeterminado |
 | `jaime0-ajustes aplicar` | Aplica lo que hayas editado a mano en `~/.config/jaime0/ajustes` |
 
-Al aplicar, se recarga Hyprland (`hyprctl reload`), Waybar relee su configuración (señal `USR2`) y, si cambia el fondo, se reinicia `swaybg`. Si el fondo elegido no existe, se mantiene el que hay.
+Al aplicar, se recarga Hyprland (`hyprctl reload`), Waybar relee su configuración (señal `USR2`) y, si cambia el fondo, se reinicia `swaybg`. Si el fondo elegido no existe, se mantiene el que hay. Si un programa no responde al pedirle que relea su color, el ajuste se guarda igual y la terminal muestra un aviso.
 
 ## Aplicación de ajustes
 
@@ -65,6 +65,7 @@ Se abre con `SUPER + ,`, desde el lanzador (`SUPER + Espacio`, «Ajustes») o co
 | `inactividad_pantalla` | 0-120 (0 = nunca) | `11` | Minutos sin actividad hasta apagar la pantalla |
 | `inactividad_suspender` | 0-240 (0 = nunca) | `30` | Minutos sin actividad hasta suspender |
 | `suspender_con_cargador` | `si` / `no` | `si` | Con `no`, no se suspende por inactividad con el cargador conectado. Los cuatro se aplican con hypridle salvo que hayas personalizado `~/.config/hypr/hypridle.conf` (ver [energia.md](energia.md)) |
+| `raton_sensibilidad` | -1.0 a 1.0 | `0` | Velocidad del puntero: negativo, más lento; positivo, más rápido. Vale para el ratón y el panel táctil |
 | `barra_altura` | 20-48 | `26` | Altura de Waybar |
 | `barra_posicion` | `arriba` / `abajo` | `arriba` | Posición de Waybar |
 | `anclas` | Hasta 6 identificadores de aplicación (nombre del `.desktop`) | `kitty thunar` | Aplicaciones ancladas en el centro de la barra. Mejor con `jaime0-anclar` |

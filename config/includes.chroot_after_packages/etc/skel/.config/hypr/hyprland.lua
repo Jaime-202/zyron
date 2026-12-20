@@ -134,6 +134,11 @@ end
 
 local function entero(v) local n = tonumber(v); return n and math.floor(n) end
 local function decimal(v) return tonumber((v:gsub(",", "."))) end
+local function sensibilidad(v)
+    local n = decimal(v)
+    if n and n >= -1 and n <= 1 then return n end
+    return nil
+end
 local function sino(v)
     if v == "si" then return true end
     if v == "no" then return false end
@@ -374,9 +379,9 @@ hl.config({
         kb_layout    = tecladoSistema("XKBLAYOUT", "es"),
         kb_variant   = tecladoSistema("XKBVARIANT", ""),
         follow_mouse  = 1,
-        -- Movimiento plano y predecible: sin aceleracion ni cambios de sensibilidad.
+        -- Movimiento plano y predecible, sin aceleracion. La velocidad es un ajuste.
         accel_profile = "flat",
-        sensitivity   = 0,
+        sensitivity   = ajuste("raton_sensibilidad", sensibilidad, 0),
         touchpad = {
             natural_scroll = false,
         },

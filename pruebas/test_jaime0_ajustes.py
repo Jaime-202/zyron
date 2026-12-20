@@ -4,6 +4,8 @@ personal temporal. No necesitan sesion grafica: en modo de prueba no se recarga 
 
     python3 -m unittest discover -s pruebas -v
 """
+import importlib.machinery
+import importlib.util
 import json
 import os
 import pathlib
@@ -11,7 +13,9 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
+from unittest import mock
 
 sys.dont_write_bytecode = True
 REPO = pathlib.Path(__file__).resolve().parent.parent
@@ -393,6 +397,66 @@ class PruebasAjustes(unittest.TestCase):
         self.e.ejecutar("generar")
         self.assertEqual(json.loads(self.e.generado("control.json"))["animaciones"], "no")
         self.assertIn("transition: none", self.e.generado("swaync.css"))
+
+    def test_sensibilidad_del_raton(self):
+        a = self.e.ver()[0]["raton_sensibilidad"]
+        self.assertEqual((a["tipo"], a["min"], a["max"], a["valor"], a["grupo"]), ("decimal", -1.0, 1.0, "0", "Ratón"))
+        for escrito, normal in (("-0.50", "-0.5"), ("0,35", "0.35"), ("-1", "-1"), ("1.00", "1"), ("-0.00", "0")):
+            self.assertEqual(self.e.ejecutar("poner", "raton_sensibilidad", escrito)[0], 0, escrito)
+            self.assertEqual(self.e.ver()[0]["raton_sensibilidad"]["valor"], normal)
+        self.assertNotIn("raton_sensibilidad", self.e.archivo.read_text(encoding="utf-8"), "0 = predeterminado")
+        for malo in ("1.1", "-2", "nan", "rapido", ""):
+            self.assertEqual(self.e.ejecutar("poner", "raton_sensibilidad", malo)[0], 1, malo)
+        lua = (INCLUDES / "etc/skel/.config/hypr/hyprland.lua").read_text(encoding="utf-8")
+        self.assertIn('ajuste("raton_sensibilidad", sensibilidad, 0)', lua)
+
+
+class PruebasAplicar(unittest.TestCase):
+    """aplicar() con programas que no responden (visto con swaync: su proceso principal
+    termina, deja hilos y swaync-client espera hasta agotar el plazo)."""
+
+    def setUp(self):
+        cargador = importlib.machinery.SourceFileLoader("jaime0_ajustes", str(PROGRAMA))
+        self.m = importlib.util.module_from_spec(importlib.util.spec_from_loader("jaime0_ajustes", cargador))
+        cargador.exec_module(self.m)
+
+    def test_un_programa_que_no_responde_no_corta_el_resto(self):
+        ordenes = []
+
+        def ejecutar(orden, **kw):
+            ordenes.append(orden[0])
+            if orden[0] in ("swaync-client", "systemctl"):
+                raise subprocess.TimeoutExpired(orden, kw["timeout"])
+            return subprocess.CompletedProcess(orden, 0)
+
+        with mock.patch.object(self.m, "generar", lambda: ({"wob.ini", "swaync.css", "widgets.json"}, [])), \
+                mock.patch.object(self.m, "MODO_PRUEBA", False), \
+                mock.patch.object(self.m, "en_marcha", lambda p: True), \
+                mock.patch.object(self.m.shutil, "which", lambda p: "/usr/bin/" + p), \
+                mock.patch.object(self.m.subprocess, "run", ejecutar):
+            _, avisos = self.m.aplicar()
+        self.assertIn("jaime0-widgets", ordenes)
+        self.assertEqual(len(avisos), 2)
+        self.assertTrue(all("no responde" in a for a in avisos))
+
+    @unittest.skipUnless(shutil.which("pgrep") and shutil.which("sleep"), "necesita pgrep")
+    def test_un_zombi_no_esta_en_marcha(self):
+        with tempfile.TemporaryDirectory() as d:
+            nombre = f"zy{os.getpid()}"
+            os.symlink(shutil.which("sleep"), os.path.join(d, nombre))
+            p = subprocess.Popen([os.path.join(d, nombre), "30"])
+            try:
+                self.assertTrue(self.m.en_marcha(nombre))
+                p.kill()
+                for _ in range(50):  # sin wait(): queda como zombi
+                    if not self.m.en_marcha(nombre):
+                        break
+                    time.sleep(0.05)
+                self.assertEqual(subprocess.run(["pgrep", "-x", nombre], stdout=subprocess.DEVNULL).returncode, 0)
+                self.assertFalse(self.m.en_marcha(nombre))
+            finally:
+                p.kill()
+                p.wait()
 
 
 if __name__ == "__main__":

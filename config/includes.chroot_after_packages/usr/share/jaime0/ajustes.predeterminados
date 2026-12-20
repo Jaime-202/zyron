@@ -18,6 +18,9 @@ desenfoque = si
 # fluidas y visibles. (Los antiguos si/no siguen valiendo: si = sutil.)
 animaciones = sutil
 
+# Raton y panel tactil (Hyprland): de -1 (lo mas lento) a 1 (lo mas rapido); 0 = sin cambios.
+raton_sensibilidad = 0
+
 # Barra (Waybar)
 barra_altura = 26
 barra_posicion = arriba
