@@ -239,6 +239,11 @@ hl.env("MOZ_ENABLE_WAYLAND", "1")
 -- Sin lector de pantalla instalado, GTK no busca el bus de accesibilidad.
 hl.env("NO_AT_BRIDGE", "1")
 hl.env("GTK_A11Y", "none")
+-- Cache de Python del usuario. Kitty usa Python con optimizacion 2 y Debian solo precompila
+-- sin optimizar: sin esto recompila sus modulos en cada ventana (unos 0,6 s mas al abrir).
+if os.getenv("HOME") then
+    hl.env("PYTHONPYCACHEPREFIX", os.getenv("HOME") .. "/.cache/python")
+end
 
 --------------------------------------------------------------------------------
 -- Inicio automatico: solo lo imprescindible, para que la sesion sea ligera.
