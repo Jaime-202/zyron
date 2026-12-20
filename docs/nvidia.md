@@ -48,11 +48,13 @@ Si prefieres no registrar nada, desactivar Secure Boot en la BIOS (F2 al encende
 
 En este portátil el HDMI va conectado a la NVIDIA. Si al iniciar sesión hay un monitor enchufado, `iniciar-sesion` le pasa a Hyprland las dos gráficas (`AQ_DRM_DEVICES`) y el monitor funciona; mientras tanto la NVIDIA no se apaga. Si lo conectas con la sesión ya abierta, cierra sesión y vuelve a entrar.
 
-## Brave y nouveau
+## Sin nouveau
 
-Mientras el controlador de NVIDIA no está en uso (en vivo, o instalado sin registrar la clave), la NVIDIA la puede llevar `nouveau`. Brave se queda colgado en el núcleo al consultarla (`DRM_IOCTL_NOUVEAU_GET_ZCULL_INFO`) y no se abre. Por eso ZYRON lo abre con `/usr/local/bin/brave-browser`: si alguna gráfica usa `nouveau` y hay otra, le pasa `--render-node-override` con la otra (la Intel). Con el controlador de NVIDIA no cambia nada y `prime-run brave-browser` funciona igual.
+ZYRON veta `nouveau` (`/etc/modprobe.d/jaime0-nvidia.conf`). Debian trae ese veto, pero solo lo activa `glx-alternative-nvidia`, que llega con el metapaquete `nvidia-driver` y ZYRON no lo instala. Sin el veto, `nouveau` se quedaba con la gráfica antes que el controlador de NVIDIA, la mantenía encendida y colgaba a quien la consultaba: Brave (`DRM_IOCTL_NOUVEAU_GET_ZCULL_INFO`) y las aplicaciones GTK4 al dibujar con Vulkan (pavucontrol no abría).
 
-El menú y los enlaces usan ese lanzador gracias a las entradas de `~/.local/share/applications`. `brave-browser-stable` abre Brave sin pasar por él.
+Mientras el controlador de NVIDIA no puede cargarse (en vivo, o con Secure Boot y la clave sin registrar), la NVIDIA queda sin controlador y apagada; el escritorio sigue en la Intel, pero el HDMI no funciona hasta registrar la clave.
+
+Por si `nouveau` volviera a cargarse, quedan dos defensas: `/usr/local/bin/brave-browser` pasa a Brave la otra gráfica (`--render-node-override`) y `hyprland.lua` oculta a Vulkan el controlador de nouveau (`VK_LOADER_DRIVERS_DISABLE`). El menú y los enlaces usan ese lanzador de Brave gracias a las entradas de `~/.local/share/applications`.
 
 ## Si algo falla
 
@@ -66,7 +68,7 @@ El menú y los enlaces usan ese lanzador gracias a las entradas de `~/.local/sha
 | Pieza | Archivo |
 |---|---|
 | Paquetes (sin `nvidia-driver`, que arrastraría Xorg) | `config/package-lists/portatil.list.chroot` |
-| Ahorro de energía (`NVreg_DynamicPowerManagement=0x02`) y `nvidia-drm.modeset=1` | `/etc/modprobe.d/jaime0-nvidia.conf` |
+| Ahorro de energía (`NVreg_DynamicPowerManagement=0x02`), `nvidia-drm.modeset=1` y veto a `nouveau` | `/etc/modprobe.d/jaime0-nvidia.conf` |
 | Apagado automático de la gráfica y sus funciones (sonido HDMI, USB-C) | `/etc/udev/rules.d/80-jaime0-nvidia-pm.rules` |
 | Elegir la Intel para el escritorio, y la NVIDIA solo con HDMI | `/usr/local/bin/iniciar-sesion` |
 | Abrir con la NVIDIA | `/usr/local/bin/prime-run` |
