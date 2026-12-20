@@ -252,8 +252,8 @@ end
 
 --------------------------------------------------------------------------------
 -- Inicio automatico: solo lo imprescindible, para que la sesion sea ligera.
--- La red y el Bluetooth se gestionan desde la barra (nmtui y blueman-manager al hacer
--- clic), sin applets residentes. Los USB los monta Thunar con gvfs al pulsar en ellos.
+-- La red, el Bluetooth y el sonido se gestionan desde la barra (panel jaime0-conexiones
+-- al hacer clic), sin applets residentes. Los USB los monta Thunar con gvfs al pulsar en ellos.
 --------------------------------------------------------------------------------
 hl.on("hyprland.start", function()
     -- La GPU virtual de VirtualBox (SVGA3D) tumba a los clientes que la usan directamente,
@@ -479,8 +479,8 @@ atajo(mainMod .. " + B",              navegador,          "Navegador (avisa si n
 atajo(mainMod .. " + Tab",            "rofi -show window", "Cambiar de ventana (lista)")
 atajo(mainMod .. " + R",              "rofi -show run",    "Ejecutar una orden")
 atajo("CTRL + SHIFT + Escape",        monitorSis,          "Monitor del sistema (btop)")
-atajo(mainMod .. " + A",              "pavucontrol",       "Control de sonido")
-atajo(mainMod .. " + W",              "kitty --class nmtui-flotante -e nmtui", "Red y Wi-Fi")
+atajo(mainMod .. " + A",              "jaime0-conexiones sonido", "Panel de sonido")
+atajo(mainMod .. " + W",              "jaime0-conexiones wifi", "Panel de Wi-Fi y red")
 atajo(mainMod .. " + N",              "notificaciones panel",  "Centro de notificaciones")
 atajo(mainMod .. " + SHIFT + N",      "notificaciones cerrar", "Borrar todas las notificaciones")
 atajo(mainMod .. " + L",              "bloquear",          "Bloquear la pantalla")

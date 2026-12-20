@@ -1,0 +1,67 @@
+#!/bin/sh
+# jaime0-conexiones: panel de Wi-Fi, Bluetooth y sonido (ventana de Quickshell junto a la
+# barra). Lo abren los iconos de red, Bluetooth y volumen de Waybar.
+#
+#   jaime0-conexiones [wifi|bluetooth|sonido]   lo abre en esa pestana; si ya esta abierto
+#                                               en ella lo cierra, y si no cambia de pestana
+#   jaime0-conexiones cerrar                    lo cierra si esta abierto
+#   jaime0-conexiones desbloquear wifi|bluetooth
+#                                               quita el bloqueo por software (modo avion)
+#
+# Si falta Quickshell se abre la herramienta de siempre (nmtui, blueman, pavucontrol).
+
+QML=/usr/share/jaime0/conexiones/shell.qml
+
+# Procesos que se llaman exactamente "quickshell" y llevan esta configuracion.
+pids() {
+    for p in $(pgrep -x -u "$(id -u)" quickshell 2>/dev/null); do
+        tr '\0' ' ' < "/proc/$p/cmdline" 2>/dev/null | grep -qF -- "-p $QML" && echo "$p"
+    done
+}
+
+clasico() {
+    case "$1" in
+        wifi) exec kitty --class nmtui-flotante -e nmtui ;;
+        bluetooth) exec blueman-manager ;;
+        sonido) exec pavucontrol ;;
+    esac
+}
+
+PESTANA=${1:-wifi}
+case "$PESTANA" in
+    wifi|bluetooth|sonido) ;;
+    cerrar)
+        P=$(pids)
+        # shellcheck disable=SC2086
+        [ -n "$P" ] && kill $P 2>/dev/null
+        exit 0 ;;
+    desbloquear)
+        # Lo mismo que "rfkill unblock": un rfkill_event (indice, tipo, operacion, soft,
+        # hard) con la operacion CHANGE_ALL (3) y soft = 0, escrito en /dev/rfkill. La
+        # sesion activa puede escribir ahi (systemd le da acceso); un bloqueo por hardware
+        # no se puede quitar asi.
+        case "${2:-}" in
+            wifi) TIPO='\001' ;;
+            bluetooth) TIPO='\002' ;;
+            *) echo "Uso: jaime0-conexiones desbloquear wifi|bluetooth" >&2; exit 2 ;;
+        esac
+        # shellcheck disable=SC2059
+        printf "\000\000\000\000${TIPO}\003\000\000" > /dev/rfkill
+        exit $? ;;
+    *) echo "Uso: jaime0-conexiones [wifi|bluetooth|sonido|cerrar|desbloquear]" >&2; exit 2 ;;
+esac
+
+if ! command -v quickshell >/dev/null 2>&1 || [ ! -f "$QML" ] || [ -z "${WAYLAND_DISPLAY:-}" ]; then
+    clasico "$PESTANA"
+    exit 1
+fi
+
+P=$(pids | head -n 1)
+if [ -n "$P" ]; then
+    # Ya abierto: el mismo icono lo cierra; otro cambia de pestana. Si no contesta, se
+    # cierra y se vuelve a abrir.
+    quickshell ipc --pid "$P" call conexiones alternar "$PESTANA" >/dev/null 2>&1 && exit 0
+    kill "$P" 2>/dev/null
+fi
+
+JAIME0_PESTANA=$PESTANA setsid -f quickshell -p "$QML" >/dev/null 2>&1 </dev/null

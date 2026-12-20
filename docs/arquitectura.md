@@ -9,13 +9,13 @@ ZYRON está pensado para un equipo concreto: un **Acer Nitro AN515-55** (Intel i
 | Distribución base | Debian Forky (testing), amd64 |
 | Construcción | live-build (`auto/config`): `debootstrap --variant=minbase`, sin paquetes recomendados, firmware solo del portátil, ISO híbrida BIOS + UEFI con Secure Boot (shim firmado por Debian) |
 | Paquetes | APT de Debian y el repositorio oficial de Brave. Preferencias en `config/archives/`: sin Xorg ni otros escritorios, Waybar parcheado fijado |
-| Escritorio | Hyprland 0.56/0.57 con configuración **Lua** (`hyprland.lua`), Waybar, rofi, kitty, Quickshell (ajustes y widgets) |
+| Escritorio | Hyprland 0.56/0.57 con configuración **Lua** (`hyprland.lua`), Waybar, rofi, kitty, Quickshell (ajustes, widgets y panel de conexiones) |
 | Gráficas | La Intel dibuja el escritorio (`iniciar-sesion` fija `AQ_DRM_DEVICES`); la NVIDIA, con el controlador propietario 550 (DKMS), en modo *offload* con `prime-run` y apagada cuando no se usa. Ver [nvidia.md](nvidia.md) |
 | Notificaciones, bloqueo, OSD | swaync (`notificaciones`), hyprlock + hypridle (`bloquear`, `inactividad`; swaylock de respaldo), wob activado por socket (`jaime0-osd`) |
 | Energía | power-profiles-daemon (indicador en la barra), thermald, suspensión al cerrar la tapa |
 | Acceso | greetd + tuigreet en la consola (`iniciar-sesion` lanza Hyprland y explica el fallo si no abre) |
 | Instalador | Calamares con marca propia; se retira al instalar (`hypr-limpiar-vivo`). Pasos propios: snapper si es Btrfs y la clave de firma de NVIDIA |
-| Sonido, red | PipeWire + WirePlumber, NetworkManager (`nmtui` desde la barra), BlueZ + blueman |
+| Sonido, red | PipeWire + WirePlumber, NetworkManager, BlueZ. Desde la barra, `jaime0-conexiones`: panel de Quickshell con Wi-Fi, Bluetooth y sonido (módulos nativos de Quickshell, sin procesos residentes; se cierra al pulsar fuera). Para lo avanzado, clic derecho o «Más opciones»: `nmtui`, blueman y pavucontrol |
 | Actualizaciones | `apt` para todo lo que viene en paquetes; aviso de seguridad en la barra (`actualizaciones`). Lo propio de ZYRON, con `jaime0-update` (publicaciones firmadas de GitHub; también desde UPDATES en el Control Center). Ver [actualizaciones.md](actualizaciones.md) |
 | Ajustes | `jaime0-ajustes`: predeterminados en `/usr/share/jaime0/ajustes.predeterminados`, cambios del usuario en `~/.config/jaime0/ajustes`. Ver [ajustes.md](ajustes.md) |
 | Seguridad | UFW (entrante denegado), avisos de seguridad con debsecan, cifrado LUKS opcional. Ver [recuperacion.md](recuperacion.md) |

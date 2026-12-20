@@ -7,11 +7,8 @@ export XDG_RUNTIME_DIR=/tmp/vs4x HOME="$HOME_PRUEBA" LANG=es_ES.UTF-8 LC_ALL=C.U
 export LIBSEAT_BACKEND=seatd SEATD_SOCK=/run/seatd.sock
 export HYPRLAND_NO_CRASHREPORTER=1 HYPRLAND_NO_SD_NOTIFY=1
 export PATH=/usr/local/bin:/usr/bin:/bin
-# En el chroot no corre NetworkManager y nmtui se cerraria al instante: para probar el clic
-# de la barra se usa un nmtui simulado que solo espera. El nmtui real se prueba en las VMs.
-mkdir -p /tmp/vs4-falso
-printf '#!/bin/sh\nsleep 60\n' > /tmp/vs4-falso/nmtui; chmod 755 /tmp/vs4-falso/nmtui
-export PATH=/tmp/vs4-falso:$PATH
+# En el chroot no corren NetworkManager ni PipeWire: el panel de conexiones abre igual y
+# lo dice en cada pestana. Con ellos se prueba en las VMs.
 
 ok()    { echo "[OK]    $1"; }
 fallo() { echo "[FALLO] $1"; }
@@ -58,7 +55,7 @@ pkill -x waybar; sleep 1
 waybar > "$XDG_RUNTIME_DIR/waybar.log" 2>&1 &
 sleep 6
 
-capas() { hyprctl layers | grep -oE 'namespace: [a-z-]+' | cut -d' ' -f2; }
+capas() { hyprctl layers | grep -oE 'namespace: [a-z0-9-]+' | cut -d' ' -f2; }
 . /tmp/coords-barra.sh
 clientes() { hyprctl clients | grep -E '^[[:space:]]+class:' | awk '{print $2}'; }
 activo() { hyprctl activeworkspace | head -1 | sed -E 's/^workspace (ID )?([0-9-]+).*/\2/'; }
@@ -137,16 +134,17 @@ if grep -qiE 'error|failed' "$XDG_RUNTIME_DIR/rofi.log" "$XDG_RUNTIME_DIR/dmenu.
 
 grim "$XDG_RUNTIME_DIR/s4-final.png"
 clic $X_AUDIO; sleep 5
-clientes | grep -qE '^(org\.pulseaudio\.)?pavucontrol$' && ok "clic en pulseaudio abre pavucontrol" || fallo "clic en pulseaudio no abre pavucontrol"
-hyprctl clients | grep -B8 -E 'class: (org\.pulseaudio\.)?pavucontrol' | grep -q 'floating: 1' && ok "pavucontrol flotante" || fallo "pavucontrol no flotante"
-pkill -x pavucontrol; sleep 1
+capas | grep -qx jaime0-conexiones && ok "clic en pulseaudio abre el panel de sonido" || fallo "clic en pulseaudio no abre el panel"
+grim "$XDG_RUNTIME_DIR/s4-sonido.png"
+# El mismo icono lo cierra.
+clic $X_AUDIO; sleep 2
+capas | grep -qx jaime0-conexiones && fallo "un segundo clic no cierra el panel" || ok "segundo clic cierra el panel"
 
-# Conexion: clic en red y bandeja desplegable al pasar el raton
+# Conexion: clic en red abre el panel en la pestana Wi-Fi
 clic $X_RED; sleep 5
-clientes | grep -qx nmtui-flotante && ok "clic en network abre nmtui flotante" || fallo "clic en network no abre nmtui: $(clientes | tr '
-' ' ')"
-hyprctl clients | grep -B8 'class: nmtui-flotante' | grep -q 'floating: 1' && ok "nmtui flotante" || fallo "nmtui no flotante"
-pkill -f vs4-falso/nmtui; sleep 2
+capas | grep -qx jaime0-conexiones && ok "clic en network abre el panel de Wi-Fi" || fallo "clic en network no abre el panel"
+grim "$XDG_RUNTIME_DIR/s4-wifi.png"
+jaime0-conexiones cerrar; sleep 1
 pgrep -x waybar >/dev/null && ok "waybar sigue vivo tras los clics" || fallo "waybar cayo"
 
 # Cerrar sesion con el mismo comando que usa menu-energia

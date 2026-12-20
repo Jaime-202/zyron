@@ -68,14 +68,14 @@ assert d['custom/notificaciones']['on-click'] == 'notificaciones panel' and 'int
 assert d['group/bandeja']['modules'] == ['custom/bandeja', 'tray']
 assert 'on-click' not in d['clock'] and '{calendar}' in d['clock']['tooltip-format']
 assert d['custom/notificaciones']['exec'] == 'notificaciones barra'
-assert 'nmtui-flotante' in d['network']['on-click'] and 'nmtui' in d['network']['on-click']
-assert d['bluetooth']['on-click'] == 'blueman-manager'
+assert d['network']['on-click'] == 'jaime0-conexiones wifi' and 'nmtui' in d['network']['on-click-right']
+assert d['bluetooth']['on-click'] == 'jaime0-conexiones bluetooth' and d['bluetooth']['on-click-right'] == 'blueman-manager'
 assert d['custom/power']['on-click'] == 'menu-energia'
 assert d['custom/logo']['on-click-right'] == 'atajos --rofi'
 assert d['hyprland/workspaces']['format'] == '{icon}'
 assert d['hyprland/workspaces']['persistent-workspaces'] == {'*': 5}
 assert d['cpu']['on-click'] == 'abrir-btop' and d['memory']['on-click'] == 'abrir-btop'
-assert d['pulseaudio']['on-click'] == 'pavucontrol'
+assert d['pulseaudio']['on-click'] == 'jaime0-conexiones sonido' and d['pulseaudio']['on-click-middle'] == 'pavucontrol'
 for m in ('cpu', 'memory', 'network', 'bluetooth', 'clock', 'custom/power', 'custom/logo'):
     assert any(0xe000 <= ord(ch) <= 0xf8ff for ch in str(d[m].get('format', d[m].get('format-ethernet', '')))), m
 print('ok')
@@ -117,7 +117,8 @@ sed 's/location:         center;/location center;;;{/' "chroot$SKEL/rofi/jaime0.
 chroot chroot env HOME=/tmp rofi -theme /tmp/roto.rasi -dump-theme >/tmp/vs4tema 2>&1
 grep -qiE 'error|fail|unexpected' /tmp/vs4tema && ok "control negativo: rofi detecta un tema roto" || fallo "control negativo de rofi sin efecto"
 instalado dunst && fallo "dunst sigue instalado (sustituido por swaync)" || ok "sin dunst: un solo sistema de notificaciones"
-chroot chroot sh -c "command -v nmtui" >/dev/null && ok "nmtui disponible para el clic de red" || fallo "falta nmtui"
+chroot chroot sh -c "command -v nmtui" >/dev/null && ok "nmtui disponible para el clic derecho de red" || fallo "falta nmtui"
+[ -x chroot/usr/local/bin/jaime0-conexiones ] && [ -f chroot/usr/share/jaime0/conexiones/shell.qml ] && ok "panel de conexiones instalado" || fallo "falta jaime0-conexiones"
 instalado network-manager-applet && fallo "network-manager-applet sigue instalado" || ok "sin network-manager-applet"
 
 echo "== Preparar prueba en vivo =="
