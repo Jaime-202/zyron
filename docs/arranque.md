@@ -51,3 +51,13 @@ sudo rm -r /boot/efi/EFI/jaime0      # y su carpeta en la partición EFI
 Antes de borrar, comprueba que la entrada `zyron` existe y arranca.
 
 La animación nueva llega con una instalación nueva desde la ISO. `jaime0-update` no actualiza los temas de Plymouth de un sistema ya instalado.
+
+## Hora del sistema
+
+`systemd-timesyncd` pone el reloj en hora por internet en cuanto hay red. El cambio de horario de verano e invierno lo aplica la zona horaria (`tzdata`), también sin red. Para comprobarlo: `timedatectl` (debe decir `System clock synchronized: yes`).
+
+Con Windows en el mismo equipo, los dos sistemas comparten el reloj de la placa: ZYRON lo guarda en UTC y Windows en hora local. Por eso, al pasar de uno a otro, la hora puede salir adelantada o atrasada hasta que se sincroniza. Para evitarlo, haz que Windows también use UTC, en un terminal de administrador de Windows, y reinicia:
+
+```
+reg add "HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation" /v RealTimeIsUniversal /t REG_DWORD /d 1 /f
+```

@@ -3,6 +3,7 @@ set -e
 
 systemctl enable NetworkManager.service
 systemctl enable bluetooth.service
+systemctl enable systemd-timesyncd.service
 systemctl --global enable pipewire.socket
 systemctl --global enable pipewire-pulse.socket
 systemctl --global enable wireplumber.service

@@ -51,7 +51,7 @@ for RUTA in /usr/bin/nmtui /usr/bin/lxpolkit; do
 done
 
 echo "== Servicios =="
-for UNIDAD in NetworkManager.service bluetooth.service; do
+for UNIDAD in NetworkManager.service bluetooth.service systemd-timesyncd.service; do
     if [ "$(chroot chroot systemctl is-enabled "${UNIDAD}" 2>/dev/null)" = "enabled" ]; then
         ok "${UNIDAD}"
     else

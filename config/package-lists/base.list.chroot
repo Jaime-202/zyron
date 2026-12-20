@@ -12,6 +12,8 @@ initramfs-tools
 sudo
 locales
 tzdata
+# Pone en hora el reloj por internet (NTP). En Debian va aparte de systemd.
+systemd-timesyncd
 keyboard-configuration
 console-setup
 ca-certificates
