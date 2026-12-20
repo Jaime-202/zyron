@@ -417,5 +417,16 @@ class PruebasPrimerArranque(unittest.TestCase):
         self.assertIn("Exec=jaime0-bienvenida", leer(I / "usr/share/applications/jaime0-bienvenida.desktop"))
 
 
+class PruebasGraficaNouveau(unittest.TestCase):
+    """Con la NVIDIA en nouveau, su Vulkan cuelga a GTK4: pavucontrol no abria desde rofi."""
+
+    def test_vulkan_no_usa_nouveau(self):
+        lua = leer(I / "etc/skel/.config/hypr/hyprland.lua")
+        self.assertIn('io.open("/sys/module/nouveau/initstate", "r")', lua)
+        self.assertIn('hl.env("VK_LOADER_DRIVERS_DISABLE", "nouveau_icd.json")', lua)
+        # Tambien lo heredan los programas que arranca D-Bus o systemd.
+        self.assertRegex(lua, r"dbus-update-activation-environment [^']*VK_LOADER_DRIVERS_DISABLE")
+
+
 if __name__ == "__main__":
     unittest.main()

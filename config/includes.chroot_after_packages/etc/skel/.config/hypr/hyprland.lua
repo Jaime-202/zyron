@@ -244,6 +244,15 @@ hl.env("MOZ_ENABLE_WAYLAND", "1")
 -- Sin lector de pantalla instalado, GTK no busca el bus de accesibilidad.
 hl.env("NO_AT_BRIDGE", "1")
 hl.env("GTK_A11Y", "none")
+-- Con la NVIDIA en nouveau (en vivo, o sin registrar la clave de Secure Boot), su
+-- controlador Vulkan (NVK) deja colgado a quien la consulta: las aplicaciones GTK4, como
+-- pavucontrol, dibujan con Vulkan y se cerraban sin abrir ventana. Se le oculta a Vulkan;
+-- la Intel sigue disponible. Con el controlador de NVIDIA esto no se aplica.
+local nouveau = io.open("/sys/module/nouveau/initstate", "r")
+if nouveau then
+    nouveau:close()
+    hl.env("VK_LOADER_DRIVERS_DISABLE", "nouveau_icd.json")
+end
 -- Cache de Python del usuario. Kitty usa Python con optimizacion 2 y Debian solo precompila
 -- sin optimizar: sin esto recompila sus modulos en cada ventana (unos 0,6 s mas al abrir).
 if os.getenv("HOME") then
@@ -269,7 +278,7 @@ hl.on("hyprland.start", function()
     -- DESPUES de exportar el entorno, en la misma orden: asi hereda HYPRLAND_INSTANCE_SIGNATURE
     -- y WAYLAND_DISPLAY. Con ";" y no con "&&": si dbus-update-activation-environment falla
     -- o no esta, el servicio debe arrancar igual (resuelve la firma de Hyprland por su cuenta).
-    hl.exec_cmd("sh -c 'dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE HYPRLAND_INSTANCE_SIGNATURE NO_AT_BRIDGE GTK_A11Y LIBGL_ALWAYS_SOFTWARE GSK_RENDERER; exec systemctl --user start jaime0-servicio.service'")
+    hl.exec_cmd("sh -c 'dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE HYPRLAND_INSTANCE_SIGNATURE NO_AT_BRIDGE GTK_A11Y LIBGL_ALWAYS_SOFTWARE GSK_RENDERER VK_LOADER_DRIVERS_DISABLE; exec systemctl --user start jaime0-servicio.service'")
     hl.exec_cmd("xdg-user-dirs-update")
     hl.exec_cmd("sh -c 'test -d /run/live/medium && sleep 4 && notify-send \"Sistema en vivo\" \"Pulsa SUPER + Espacio y busca: Instalar el sistema. SUPER + F1 muestra los atajos.\"'")
     hl.exec_cmd(polkitAgent)
