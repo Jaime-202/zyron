@@ -8,6 +8,7 @@ xz-utils
 btop
 swaylock
 brightnessctl
+brightness-udev
 playerctl
 quickshell
 sway-notification-center

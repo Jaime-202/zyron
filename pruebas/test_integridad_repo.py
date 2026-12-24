@@ -165,6 +165,13 @@ class PruebasDependencias(unittest.TestCase):
     def test_jaime0_servicio_tiene_gi(self):
         self.assertIn("python3-gi", paquetes(), "jaime0-servicio importa gi: python3-gi debe estar en una lista")
 
+    def test_el_brillo_se_puede_cambiar_sin_administrador(self):
+        """brightnessctl solo recomienda brightness-udev y la imagen no instala recomendados:
+        sin sus reglas, el grupo video no puede escribir el brillo."""
+        self.assertIn("brightness-udev", paquetes())
+        grupos = re.findall(r"^\s+- (\S+)", leer(CALAMARES / "modules/users.conf"), flags=re.M)
+        self.assertIn("video", grupos, "el usuario instalado debe estar en el grupo video")
+
     def test_los_opcionales_avisan_si_faltan(self):
         inactividad = leer(I / "usr/local/bin/inactividad")
         self.assertIn("command -v swayidle", inactividad)

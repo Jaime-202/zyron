@@ -15,7 +15,7 @@ LUA=$SKEL/hypr/hyprland.lua
 BIN=chroot/usr/local/bin
 
 echo "== Paquetes =="
-for P in hyprlock hypridle swaylock wob hyprsunset hyprpicker brightnessctl playerctl adwaita-icon-theme; do
+for P in hyprlock hypridle swaylock wob hyprsunset hyprpicker brightnessctl brightness-udev playerctl adwaita-icon-theme; do
     instalado "$P" && ok "$P instalado" || fallo "$P no instalado"
 done
 # 0.2: hyprlock e hypridle son el bloqueo y la inactividad (ver arriba); lo que no debe
